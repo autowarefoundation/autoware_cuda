@@ -18,6 +18,13 @@
 #include <NvInfer.h>
 #include <sys/types.h>
 
+// cspell: ignore migraphx
+// TrtCommonConfig has a MIGraphX-only member, so the library and its users must agree on the
+// backend. NV_INFER_VERSION_H is defined by the real TensorRT headers only.
+#if defined(AUTOWARE_TENSORRT_COMMON_MIGRAPHX) && defined(NV_INFER_VERSION_H)
+#error "autoware_tensorrt_common was built with MIGraphX, but TensorRT headers are included"
+#endif
+
 #if (defined(_MSC_VER) or (defined(__GNUC__) and (7 <= __GNUC_MAJOR__)))
 #include <filesystem>
 namespace fs = ::std::filesystem;
@@ -35,6 +42,7 @@ namespace fs = ::std::experimental::filesystem;
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 namespace autoware
 {
@@ -147,6 +155,12 @@ struct TrtCommonConfig
 
   //!< @brief Flag for per-layer profiler using IProfiler.
   const bool profile_per_layer;
+
+#ifdef AUTOWARE_TENSORRT_COMMON_MIGRAPHX
+  //!< @brief MIGraphX operations (for example "sigmoid", "softmax") kept in fp32 when the
+  //!< precision is "fp16". MIGraphX builds only.
+  std::vector<std::string> fp16_excluded_ops;
+#endif
 };
 
 /**
