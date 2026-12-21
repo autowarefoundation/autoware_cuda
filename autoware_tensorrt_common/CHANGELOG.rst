@@ -2,8 +2,8 @@
 Changelog for package autoware_tensorrt_common
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.1 (2026-12-21)
+------------------
 * fix(autoware_tensorrt_common): keep the configured engine path when writing layer info (`#7 <https://github.com/autowarefoundation/autoware_cuda/issues/7>`_)
   Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
 * Contributors: Max Schmeller
