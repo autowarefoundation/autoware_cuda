@@ -2,6 +2,17 @@
 Changelog for package autoware_cuda_utils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* fix(autoware_cuda_utils): export the scoped header folder (`#10 <https://github.com/autowarefoundation/autoware_cuda/issues/10>`_)
+  After Jazzy, ament_auto_package always installs the headers to
+  include/<package>. The target exported include/, so every CUDA
+  consumer failed to find autoware/cuda_utils/cuda_check_error.hpp on
+  Lyrical. Install to include/<package> on every distro with
+  USE_SCOPED_HEADER_INSTALL_DIR (ament_cmake_auto 1.3.12 or later on
+  Humble) and export that folder.
+* Contributors: Mete Fatih Cırıt
+
 1.0.0 (2026-10-30)
 ------------------
 * First release from the standalone repository. The package moved out of ``autoware_universe`` into ``autoware_cuda`` (`autoware#7340 <https://github.com/autowarefoundation/autoware/issues/7340>`_).

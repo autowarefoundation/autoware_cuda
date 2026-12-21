@@ -2,6 +2,9 @@
 Changelog for package autoware_cuda_dependency_meta
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 1.0.0 (2026-10-30)
 ------------------
 * First release from the standalone repository. The package moved out of ``autoware_universe`` into ``autoware_cuda`` (`autoware#7340 <https://github.com/autowarefoundation/autoware/issues/7340>`_).
