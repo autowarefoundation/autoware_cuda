@@ -20,7 +20,7 @@
 #ifndef AUTOWARE__CUDA_UTILS__STREAM_UNIQUE_PTR_HPP_
 #define AUTOWARE__CUDA_UTILS__STREAM_UNIQUE_PTR_HPP_
 
-#include <cuda_runtime_api.h>
+#include "autoware/cuda_utils/cuda_runtime_compat.hpp"
 
 #include <memory>
 
@@ -31,7 +31,7 @@ struct StreamDeleter
   void operator()(cudaStream_t * stream)
   {
     if (stream) {
-      cudaStreamDestroy(*stream);
+      (void)cudaStreamDestroy(*stream);
       delete stream;
     }
   }
